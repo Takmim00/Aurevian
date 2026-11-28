@@ -100,9 +100,9 @@ export default function Navbar() {
         {/* Logo */}
         <div className="shrink-0">
           <a href="/" className="inline-block">
-            <h1 className="font-serif text-[34px] font-semibold italic tracking-[-1.5px] text-[#f4f8ff] md:text-[42px]">
+            <span className="block font-serif text-[34px] font-semibold italic tracking-[-1.5px] text-[#f4f8ff] md:text-[42px]">
               Aurevian
-            </h1>
+            </span>
           </a>
         </div>
 
