@@ -178,27 +178,27 @@ export default function Process() {
       className="relative overflow-hidden bg-[#050816] px-6 py-10 md:py-20 text-white md:px-10 lg:px-12"
     >
       <div className="relative mx-auto container">
-        <div className="mb-10 md:mb-24 flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+        <div className="mb-6 md:mb-24 flex flex-col gap-4 md:gap-8 md:flex-row md:items-start md:justify-between">
           <div>
-            <div className="mb-6 inline-flex items-center rounded-full border border-[#22345b] bg-[#0b1224] px-4 py-2 text-xl text-[#dbe7ff] shadow-[inset_1px_1px_2px_rgba(133,165,255,0.16),0_0_0_1px_rgba(70,110,210,0.08)] backdrop-blur-sm">
+            <div className="mb-4 md:mb-6 inline-flex items-center rounded-full border border-[#22345b] bg-[#0b1224] px-4 py-2 text-base md:text-xl text-[#dbe7ff] shadow-[inset_1px_1px_2px_rgba(133,165,255,0.16),0_0_0_1px_rgba(70,110,210,0.08)] backdrop-blur-sm">
               <span className="mr-2 text-[#8fb4ff]">≈</span>
               <span className="text-[#8fb4ff]">Our Process</span>
             </div>
 
             <h2 className="leading-tight tracking-tight">
               <span
-                className="block text-4xl font-normal italic text-[#f4f8ff] md:text-5xl lg:text-6xl"
+                className="block text-3xl font-normal italic text-[#f4f8ff] sm:text-4xl md:text-5xl lg:text-6xl"
                 style={{ fontFamily: "serif" }}
               >
                 The Journey to a
               </span>
-              <span className="block text-4xl font-bold text-[#f4f8ff] md:text-5xl lg:text-6xl">
+              <span className="block text-3xl font-bold text-[#f4f8ff] sm:text-4xl md:text-5xl lg:text-6xl">
                 Successful Product
               </span>
             </h2>
           </div>
 
-          <p className="max-w-[320px] pt-4 text-left text-sm leading-relaxed text-[#9fb0d1] md:pt-8 md:text-right">
+          <p className="max-w-[320px] pt-1 text-left text-sm leading-relaxed text-[#9fb0d1] md:pt-8 md:text-right">
             We keep things lean and collaborative — so ideas go from concept to
             launch without the chaos.
           </p>
@@ -326,41 +326,47 @@ export default function Process() {
           </div>
         </div>
 
-        <div className="relative space-y-8 md:hidden">
-          {steps.map((step) => {
-            const Icon = step.icon;
+        <div className="md:hidden">
+          <div className="mb-3 flex items-center justify-between text-xs text-[#8ea4c9]">
+            <span>{steps.length} steps</span>
+            <span>Swipe to explore →</span>
+          </div>
 
-            return (
-              <div
-                key={step.id}
-                data-aos="fade-up"
-                className="group relative overflow-hidden rounded-[26px] border border-[#1b2848] bg-[linear-gradient(180deg,#0b1426_0%,#09111f_100%)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
-              >
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-linear-to-b from-[#8fb4ff]/8 to-transparent" />
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(175,205,255,0.45),transparent)]" />
+          <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {steps.map((step) => {
+              const Icon = step.icon;
 
-                <div className="relative z-10 max-w-[85%]">
-                  <p className="text-[13px] font-medium tracking-wide text-[#8fb4ff]">
-                    {step.id}
-                  </p>
-                  <h3 className="mt-5 text-[38px] font-semibold leading-none text-[#f4f8ff]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-6 mb-2 text-[16px] leading-[1.65] text-[#9fb0d1]">
-                    {step.description}
-                  </p>
-                </div>
+              return (
+                <div
+                  key={step.id}
+                  className="group relative w-[80vw] max-w-[300px] shrink-0 snap-center overflow-hidden rounded-[24px] border border-[#1b2848] bg-[linear-gradient(180deg,#0b1426_0%,#09111f_100%)] p-5 pb-14 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                >
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-linear-to-b from-[#8fb4ff]/8 to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(175,205,255,0.45),transparent)]" />
 
-                <div className="pointer-events-none absolute -bottom-30 left-1/2 h-62.5 w-62.5 -translate-x-1/2 rounded-full border border-[#24375f] bg-[radial-gradient(circle_at_center,rgba(220,232,255,0.10),rgba(143,180,255,0.08),transparent_70%)]" />
-
-                <div className="absolute -bottom-3 left-1/2 z-20 -translate-x-1/2">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[linear-gradient(180deg,#e9f2ff_0%,#bfd4ff_100%)] text-[#08111f] shadow-[0_10px_30px_rgba(143,180,255,0.20)]">
-                    <Icon size={18} strokeWidth={2.2} />
+                  <div className="relative z-10">
+                    <p className="text-[12px] font-medium tracking-wide text-[#8fb4ff]">
+                      {step.id}
+                    </p>
+                    <h3 className="mt-2.5 text-[26px] font-semibold leading-tight text-[#f4f8ff]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 text-[14px] leading-[1.6] text-[#9fb0d1]">
+                      {step.description}
+                    </p>
                   </div>
+
+                  <div className="pointer-events-none absolute -bottom-28 left-1/2 h-52 w-52 -translate-x-1/2 rounded-full border border-[#24375f] bg-[radial-gradient(circle_at_center,rgba(220,232,255,0.10),rgba(143,180,255,0.08),transparent_70%)]" />
+
+                  <div className="absolute -bottom-2 left-1/2 z-20 -translate-x-1/2">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[linear-gradient(180deg,#e9f2ff_0%,#bfd4ff_100%)] text-[#08111f] shadow-[0_10px_30px_rgba(143,180,255,0.20)]">
+                      <Icon size={17} strokeWidth={2.2} />
+                    </div>
                   </div>
                 </div>
               );
             })}
+          </div>
         </div>
       </div>
     </section>

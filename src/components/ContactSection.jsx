@@ -35,15 +35,15 @@ function InfoCard({ item, index }) {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.55, delay: index * 0.08 }}
       whileHover={{ y: -4 }}
-      className="group flex items-center justify-between rounded-[22px] border border-[#1f2f57] bg-[#0b1224]/72 px-5 py-3 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_10px_30px_rgba(80,120,255,0.05)]"
+      className="group flex items-center justify-between gap-2 rounded-[18px] md:rounded-[22px] border border-[#1f2f57] bg-[#0b1224]/72 px-4 py-2.5 md:px-5 md:py-3 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_10px_30px_rgba(80,120,255,0.05)]"
     >
-      <div className="flex items-center gap-4">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#29406f] bg-[#0f1a33] text-[#dbe7ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-          <Icon size={18} />
+      <div className="flex items-center gap-3 md:gap-4">
+        <div className="flex h-10 w-10 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-full border border-[#29406f] bg-[#0f1a33] text-[#dbe7ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+          <Icon size={17} />
         </div>
         <div>
-          <p className="text-sm text-[#8ea4c9]">{item.label}</p>
-          <p className="mt-1 text-[16px] font-medium tracking-[-0.02em] text-[#f4f8ff] sm:text-[17px]">
+          <p className="text-xs md:text-sm text-[#8ea4c9]">{item.label}</p>
+          <p className="mt-0.5 md:mt-1 text-[14px] font-medium tracking-[-0.02em] text-[#f4f8ff] sm:text-[17px]">
             {item.value}
           </p>
         </div>
@@ -51,7 +51,7 @@ function InfoCard({ item, index }) {
 
       <ArrowUpRight
         size={18}
-        className="text-[#8ea4c9] transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#dbe7ff]"
+        className="shrink-0 text-[#8ea4c9] transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#dbe7ff]"
       />
     </motion.a>
   );
@@ -114,14 +114,14 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.6 }}
-            className="rounded-[30px] border border-[#1b2848] bg-[linear-gradient(180deg,#0b1426_0%,#09111f_100%)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_0_0_1px_rgba(120,160,255,0.03)] sm:p-8 lg:p-10"
+            className="rounded-[24px] md:rounded-[30px] border border-[#1b2848] bg-[linear-gradient(180deg,#0b1426_0%,#09111f_100%)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_0_0_1px_rgba(120,160,255,0.03)] sm:p-8 lg:p-10"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#1f2f57] bg-[#0b1224] px-5 py-2 text-xl text-[#dbe7ff] shadow-[inset_1px_1px_2px_rgba(133,165,255,0.16),0_0_0_1px_rgba(70,110,210,0.08)]">
+            <div className="mb-4 md:mb-6 inline-flex items-center gap-2 rounded-full border border-[#1f2f57] bg-[#0b1224] px-4 py-1.5 md:px-5 md:py-2 text-base md:text-xl text-[#dbe7ff] shadow-[inset_1px_1px_2px_rgba(133,165,255,0.16),0_0_0_1px_rgba(70,110,210,0.08)]">
               <span className="opacity-80 text-[#8fb4ff]">⌘</span>
               <span className=" text-[#8fb4ff]">Contact Us</span>
             </div>
 
-            <h2 className="max-w-120 text-[40px] leading-none tracking-[-0.05em] text-[#f4f8ff] sm:text-[52px] md:text-[60px] lg:text-[68px]">
+            <h2 className="max-w-120 text-[34px] leading-none tracking-[-0.05em] text-[#f4f8ff] sm:text-[52px] md:text-[60px] lg:text-[68px]">
               <span className="mr-2 font-serif italic text-[#dce8ff]">
                 Let&rsquo;s
               </span>
@@ -130,13 +130,13 @@ export default function ContactSection() {
               </span>
             </h2>
 
-            <p className="mt-5 max-w-115 text-sm leading-[1.75] text-[#9fb0d1] md:text-[15px]">
+            <p className="mt-3.5 md:mt-5 max-w-115 text-sm leading-[1.65] md:leading-[1.75] text-[#9fb0d1] md:text-[15px]">
               Tell us about your idea, product, or redesign goals. We&rsquo;ll help
               shape a clean, high-impact digital experience that feels modern
               and performs well.
             </p>
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-5 space-y-2.5 md:mt-8 md:space-y-4">
               {contactInfo.map((item, index) => (
                 <InfoCard key={item.label} item={item} index={index} />
               ))}
@@ -148,12 +148,12 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.65, delay: 0.08 }}
-            className="rounded-[30px] border border-[#1b2848] bg-[#0b1224]/58 p-5 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_10px_40px_rgba(80,120,255,0.06)] sm:p-7 lg:p-8"
+            className="rounded-[24px] md:rounded-[30px] border border-[#1b2848] bg-[#0b1224]/58 p-4 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_10px_40px_rgba(80,120,255,0.06)] sm:p-7 lg:p-8"
           >
-            <div className="rounded-[24px] border border-[#1f2f57] bg-[#09111f]/85 p-5 sm:p-6 lg:p-7">
-              <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-[20px] md:rounded-[24px] border border-[#1f2f57] bg-[#09111f]/85 p-4 sm:p-6 lg:p-7">
+              <form onSubmit={handleSubmit} className="grid gap-3 sm:gap-4 sm:grid-cols-2">
                 <div className="col-span-2">
-                  <label className="mb-2 block text-sm text-[#8ea4c9]">
+                  <label className="mb-1.5 md:mb-2 block text-sm text-[#8ea4c9]">
                     Full Name
                   </label>
                   <input
@@ -163,12 +163,12 @@ export default function ContactSection() {
                     onChange={handleChange}
                     required
                     placeholder="John calsans"
-                    className="h-13 w-full rounded-2xl border border-[#22345b] bg-[#0f1a33] px-4 text-[#f4f8ff] outline-none transition placeholder:text-[#6f86ad] focus:border-[#4b6fb8] focus:bg-[#13203d]"
+                    className="h-11 md:h-13 w-full rounded-2xl border border-[#22345b] bg-[#0f1a33] px-4 text-[#f4f8ff] outline-none transition placeholder:text-[#6f86ad] focus:border-[#4b6fb8] focus:bg-[#13203d]"
                   />
                 </div>
 
                 <div className="col-span-2">
-                  <label className="mb-2 block text-sm text-[#8ea4c9]">
+                  <label className="mb-1.5 md:mb-2 block text-sm text-[#8ea4c9]">
                     Email
                   </label>
                   <input
@@ -178,12 +178,12 @@ export default function ContactSection() {
                     onChange={handleChange}
                     required
                     placeholder="you@example.com"
-                    className="h-13 w-full rounded-2xl border border-[#22345b] bg-[#0f1a33] px-4 text-[#f4f8ff] outline-none transition placeholder:text-[#6f86ad] focus:border-[#4b6fb8] focus:bg-[#13203d]"
+                    className="h-11 md:h-13 w-full rounded-2xl border border-[#22345b] bg-[#0f1a33] px-4 text-[#f4f8ff] outline-none transition placeholder:text-[#6f86ad] focus:border-[#4b6fb8] focus:bg-[#13203d]"
                   />
                 </div>
 
                 <div className="col-span-2">
-                  <label className="mb-2 block text-sm text-[#8ea4c9]">
+                  <label className="mb-1.5 md:mb-2 block text-sm text-[#8ea4c9]">
                     Project Type
                   </label>
                   <input
@@ -193,12 +193,12 @@ export default function ContactSection() {
                     onChange={handleChange}
                     required
                     placeholder="Website, SaaS, redesign, AI product..."
-                    className="h-13 w-full rounded-2xl border border-[#22345b] bg-[#0f1a33] px-4 text-[#f4f8ff] outline-none transition placeholder:text-[#6f86ad] focus:border-[#4b6fb8] focus:bg-[#13203d]"
+                    className="h-11 md:h-13 w-full rounded-2xl border border-[#22345b] bg-[#0f1a33] px-4 text-[#f4f8ff] outline-none transition placeholder:text-[#6f86ad] focus:border-[#4b6fb8] focus:bg-[#13203d]"
                   />
                 </div>
 
                 <div className="col-span-2">
-                  <label className="mb-2 block text-sm text-[#8ea4c9]">
+                  <label className="mb-1.5 md:mb-2 block text-sm text-[#8ea4c9]">
                     Tell us about your project
                   </label>
                   <textarea
@@ -206,9 +206,9 @@ export default function ContactSection() {
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    rows="8"
+                    rows="4"
                     placeholder="Share your goals, features, timeline, and anything important about the project..."
-                    className="w-full rounded-[22px] border border-[#22345b] bg-[#0f1a33] px-4 py-4 text-[#f4f8ff] outline-none transition placeholder:text-[#6f86ad] focus:border-[#4b6fb8] focus:bg-[#13203d]"
+                    className="w-full md:min-h-[210px] rounded-[20px] md:rounded-[22px] border border-[#22345b] bg-[#0f1a33] px-4 py-3 md:py-4 text-[#f4f8ff] outline-none transition placeholder:text-[#6f86ad] focus:border-[#4b6fb8] focus:bg-[#13203d]"
                   />
                 </div>
 

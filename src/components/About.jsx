@@ -43,7 +43,7 @@ function AboutBadge() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.7 }}
       transition={{ duration: 0.6 }}
-      className="mb-15 inline-flex items-center gap-2 rounded-full border border-[#1f2f57] bg-[#0b1224] px-5 py-2 text-xl text-[#dbe7ff] shadow-[inset_1px_1px_2px_rgba(133,165,255,0.16),0_0_0_1px_rgba(70,110,210,0.08)]"
+      className="mb-8 md:mb-15 inline-flex items-center gap-2 rounded-full border border-[#1f2f57] bg-[#0b1224] px-5 py-2 text-base md:text-xl text-[#dbe7ff] shadow-[inset_1px_1px_2px_rgba(133,165,255,0.16),0_0_0_1px_rgba(70,110,210,0.08)]"
     >
       <span className="opacity-80 text-[#8fb4ff]">⌘</span>
       <span className=" text-[#8fb4ff]">About Us</span>
@@ -198,11 +198,11 @@ function StatCard({ label, value, suffix, index }) {
       transition={{ duration: 0.6, delay: index * 0.12 }}
       className="text-center"
     >
-      <div className="mb-4 border-b border-[#1b2848] pb-4">
-        <p className="text-sm text-[#8ea4c9] md:text-[15px]">{label}</p>
+      <div className="mb-2.5 md:mb-4 border-b border-[#1b2848] pb-2.5 md:pb-4">
+        <p className="text-[11px] sm:text-sm text-[#8ea4c9] md:text-[15px]">{label}</p>
       </div>
 
-      <h3 className="bg-linear-to-b from-[#f4f8ff] to-[#7fa7ff] bg-clip-text text-[52px] font-medium leading-none tracking-[-0.06em] text-transparent md:text-[72px] lg:text-[96px]">
+      <h3 className="bg-linear-to-b from-[#f4f8ff] to-[#7fa7ff] bg-clip-text text-[36px] sm:text-[48px] font-medium leading-none tracking-[-0.06em] text-transparent md:text-[72px] lg:text-[96px]">
         <CountUp to={value} suffix={suffix} />
       </h3>
     </motion.div>
@@ -213,7 +213,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#050816] px-4 md:py-20 text-white md:px-8 lg:px-10 xl:px-14"
+      className="relative overflow-hidden bg-[#050816] px-4 py-8 md:py-20 text-white md:px-8 lg:px-10 xl:px-14"
     >
       <div className="pointer-events-none absolute inset-0 opacity-[0.08]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(143,180,255,0.16)_1px,transparent_1px)] [bg-size-22px_22px]" />
@@ -226,7 +226,7 @@ export default function About() {
           <RevealParagraph />
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-10 md:mt-20 md:grid-cols-3 md:gap-8">
+        <div className="mt-10 grid grid-cols-3 gap-3 md:mt-20 md:grid-cols-3 md:gap-8">
           {stats.map((stat, index) => (
             <StatCard
               key={stat.label}

@@ -63,17 +63,17 @@ function ServiceCard({ service, className = "", glow = "right-0 top-0" }) {
       variants={fadeUp}
       whileHover={{ y: -8, scale: 1.015 }}
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
-      className={`group relative overflow-hidden rounded-[28px] border border-[#182746] bg-[linear-gradient(180deg,rgba(10,18,34,0.96)_0%,rgba(7,13,25,0.98)_100%)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_18px_60px_rgba(0,0,0,0.22)] transition-colors duration-500 hover:shadow-[0_25px_80px_rgba(0,0,0,0.45),0_0_0_1px_rgba(108,150,255,0.15),0_0_60px_rgba(108,150,255,0.25),0_0_120px_rgba(108,150,255,0.15)] ${className}`}
+      className={`group relative overflow-hidden rounded-[22px] lg:rounded-[28px] border border-[#182746] bg-[linear-gradient(180deg,rgba(10,18,34,0.96)_0%,rgba(7,13,25,0.98)_100%)] p-4 sm:p-5 lg:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_18px_60px_rgba(0,0,0,0.22)] transition-colors duration-500 hover:shadow-[0_25px_80px_rgba(0,0,0,0.45),0_0_0_1px_rgba(108,150,255,0.15),0_0_60px_rgba(108,150,255,0.25),0_0_120px_rgba(108,150,255,0.15)] ${className}`}
     >
       <div className={`pointer-events-none absolute ${glow} h-28 w-28 rounded-full bg-[#8fb4ff]/10 blur-3xl`} />
 
       <div className="relative z-10 h-full">
-        <div className="flex items-start justify-between gap-5">
+        <div className="flex items-start justify-between gap-2 sm:gap-4 lg:gap-5">
           <div>
-            <div className="mb-4 text-[12px] tracking-[0.15em] text-[#8ea4c9]">
+            <div className="mb-2 lg:mb-4 text-[11px] lg:text-[12px] tracking-[0.15em] text-[#8ea4c9]">
               {service.id}
             </div>
-            <h3 className="text-[24px] tracking-[-0.03em] text-[#f4f8ff]">
+            <h3 className="text-[16px] sm:text-[20px] lg:text-[24px] leading-snug tracking-[-0.03em] text-[#f4f8ff]">
               {service.title}
             </h3>
           </div>
@@ -82,18 +82,18 @@ function ServiceCard({ service, className = "", glow = "right-0 top-0" }) {
             whileHover={{ rotate: -8, scale: 1.12 }}
             className="relative shrink-0"
           >
-            <div className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8fb4ff]/10 blur-2xl" />
+            <div className="absolute left-1/2 top-1/2 h-10 w-10 lg:h-16 lg:w-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8fb4ff]/10 blur-2xl" />
             <Image
               src={service.icon}
               alt={service.title}
               width={64}
               height={64}
-              className="relative z-10 h-16 w-16 object-contain"
+              className="relative z-10 h-9 w-9 sm:h-12 sm:w-12 lg:h-16 lg:w-16 object-contain"
             />
           </motion.div>
         </div>
 
-        <p className="mt-5 text-[14px] leading-[1.75] text-[#7f92b6]">
+        <p className="mt-2.5 sm:mt-4 lg:mt-5 text-[12px] sm:text-[13px] lg:text-[14px] leading-[1.55] lg:leading-[1.75] text-[#7f92b6]">
           {service.description}
         </p>
       </div>
@@ -113,24 +113,24 @@ export default function Services() {
       </div>
 
       <div className="relative mx-auto max-w-400">
-        <div className="mb-14 text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#1f2f57] bg-[#0b1224] px-5 py-2 text-sm uppercase tracking-[0.16em] text-[#8fb4ff]">
+        <div className="mb-8 lg:mb-14 text-center">
+          <div className="mb-4 lg:mb-6 inline-flex items-center gap-2 rounded-full border border-[#1f2f57] bg-[#0b1224] px-5 py-2 text-sm uppercase tracking-[0.16em] text-[#8fb4ff]">
             <span className="opacity-80">⌘</span>
             <span>Our Services</span>
           </div>
 
-          <h2 className="text-[42px] font-normal leading-[0.95] tracking-[-0.04em] text-[#dce8ff] md:text-[62px] lg:text-[78px]">
+          <h2 className="text-[36px] font-normal leading-[0.98] tracking-[-0.04em] text-[#dce8ff] sm:text-[42px] md:text-[62px] lg:text-[78px]">
             <span className="font-serif italic">Built to shape</span>{" "}
             <span className="font-light text-[#f4f8ff]">modern brands</span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-160 text-[14px] leading-[1.8] text-[#8ea4c9] md:text-[15px]">
+          <p className="mx-auto mt-4 lg:mt-5 max-w-160 text-[13px] leading-[1.7] text-[#8ea4c9] md:text-[15px] md:leading-[1.8]">
             From strategy and aesthetics to engineering and growth, we create
             digital systems that feel premium, intentional, and built to last.
           </p>
         </div>
 
-        <div className="grid gap-5 lg:hidden">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:hidden">
           {services.map((service) => (
             <ServiceCard key={service.id} service={service} />
           ))}

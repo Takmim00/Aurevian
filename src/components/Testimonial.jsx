@@ -9,7 +9,7 @@ const testimonials = [
   {
     id: 1,
     quote:
-      '"Agenciy felt like an extension of our team. Their design instincts and speed were exactly what we needed to launch on time — and with style."',
+      '"Aurevian felt like an extension of our team. Their design instincts and speed were exactly what we needed to launch on time — and with style."',
     name: "Sarah Coleman",
     role: "CEO of NovaTech",
     avatar:
@@ -26,7 +26,7 @@ const testimonials = [
   {
     id: 3,
     quote:
-      '"We came to Agenciy with a rough idea, and they turned it into a beautiful, functional MVP in weeks. Highly recommended."',
+      '"We came to Aurevian with a rough idea, and they turned it into a beautiful, functional MVP in weeks. Highly recommended."',
     name: "Rachel Lin",
     role: "Co-Founder at Driftly",
     avatar:
