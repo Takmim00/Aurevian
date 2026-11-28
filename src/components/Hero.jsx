@@ -20,6 +20,8 @@ export default function Hero() {
       <video
         className="absolute inset-0 z-1 h-full w-full object-cover opacity-60 mix-blend-screen"
         src="/heroBG.mp4"
+        poster="/heroBG-poster.webp"
+        preload="auto"
         autoPlay
         loop
         muted

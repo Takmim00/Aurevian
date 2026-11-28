@@ -91,15 +91,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="dark" data-scroll-behavior="smooth">
       <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://images.unsplash.com" />
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
-        <link
-          rel="preload"
-          href="/heroBG.mp4"
-          as="video"
-          fetchpriority="high"
-        />
+        {/* Favicons come from app/icon.png + app/apple-icon.png (the old favicon.svg was 450 KB).
+            The hero video is no longer preloaded at high priority (it competed with CSS/JS/fonts);
+            the home page preloads its small poster frame instead. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

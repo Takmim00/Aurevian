@@ -1,82 +1,110 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
+// Same visual as before, but positions are written straight to the DOM instead of
+// calling setState 60x/second, and the animation loop sleeps when the light has
+// caught up with the mouse (it used to run — and re-render React — forever).
 export function FocusLight() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isVisible, setIsVisible] = useState(false);
-  const [isMobile, setIsMobile] = useState(true);
-  const rafRef = useRef(null);
-  const targetRef = useRef({ x: 0, y: 0 });
-  const currentRef = useRef({ x: 0, y: 0 });
+  const wrapRef = useRef(null);
+  const innerRef = useRef(null);
+  const outerRef = useRef(null);
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(
-        window.matchMedia("(pointer: coarse)").matches ||
-          "ontouchstart" in window
-      );
+    const isTouch = () =>
+      window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+
+    let rafId = null;
+    let visible = false;
+    let enabled = false;
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+
+    const apply = () => {
+      const left = `${current.x}px`;
+      const top = `${current.y}px`;
+      if (innerRef.current) {
+        innerRef.current.style.left = left;
+        innerRef.current.style.top = top;
+      }
+      if (outerRef.current) {
+        outerRef.current.style.left = left;
+        outerRef.current.style.top = top;
+      }
     };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  useEffect(() => {
-    if (isMobile) return;
 
     const animate = () => {
-      const dx = targetRef.current.x - currentRef.current.x;
-      const dy = targetRef.current.y - currentRef.current.y;
+      const dx = target.x - current.x;
+      const dy = target.y - current.y;
+      current.x += dx * 0.08;
+      current.y += dy * 0.08;
+      apply();
 
-      currentRef.current.x += dx * 0.08;
-      currentRef.current.y += dy * 0.08;
-
-      setPosition({ x: currentRef.current.x, y: currentRef.current.y });
-      rafRef.current = requestAnimationFrame(animate);
+      if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+        current.x = target.x;
+        current.y = target.y;
+        apply();
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(animate);
     };
 
-    rafRef.current = requestAnimationFrame(animate);
-
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    const setVisible = (v) => {
+      visible = v;
+      if (wrapRef.current) wrapRef.current.style.opacity = v ? "1" : "0";
     };
-  }, [isMobile]);
-
-  useEffect(() => {
-    if (isMobile) return;
 
     const handleMouseMove = (e) => {
-      targetRef.current = { x: e.clientX, y: e.clientY };
-      if (!isVisible) setIsVisible(true);
+      target.x = e.clientX;
+      target.y = e.clientY;
+      if (!visible) setVisible(true);
+      if (rafId === null) rafId = requestAnimationFrame(animate);
+    };
+    const handleMouseLeave = () => setVisible(false);
+    const handleMouseEnter = () => setVisible(true);
+
+    const enable = () => {
+      if (enabled) return;
+      enabled = true;
+      if (wrapRef.current) wrapRef.current.style.display = "";
+      window.addEventListener("mousemove", handleMouseMove, { passive: true });
+      document.addEventListener("mouseleave", handleMouseLeave);
+      document.addEventListener("mouseenter", handleMouseEnter);
     };
 
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
-
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    document.addEventListener("mouseleave", handleMouseLeave);
-    document.addEventListener("mouseenter", handleMouseEnter);
-
-    return () => {
+    const disable = () => {
+      if (!enabled) return;
+      enabled = false;
+      if (wrapRef.current) wrapRef.current.style.display = "none";
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = null;
     };
-  }, [isVisible, isMobile]);
 
-  if (isMobile) return null;
+    const check = () => (isTouch() ? disable() : enable());
+    check();
+    window.addEventListener("resize", check);
+
+    return () => {
+      window.removeEventListener("resize", check);
+      disable();
+    };
+  }, []);
 
   return (
     <div
+      ref={wrapRef}
       className="pointer-events-none fixed inset-0 z-1 transition-opacity duration-700"
-      style={{ opacity: isVisible ? 1 : 0 }}
+      style={{ opacity: 0, display: "none" }}
     >
       <div
+        ref={innerRef}
         className="absolute"
         style={{
-          left: position.x,
-          top: position.y,
+          left: 0,
+          top: 0,
           width: 600,
           height: 600,
           transform: "translate(-50%, -50%)",
@@ -85,10 +113,11 @@ export function FocusLight() {
         }}
       />
       <div
+        ref={outerRef}
         className="absolute"
         style={{
-          left: position.x,
-          top: position.y,
+          left: 0,
+          top: 0,
           width: 900,
           height: 900,
           transform: "translate(-50%, -50%)",

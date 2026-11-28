@@ -1,5 +1,6 @@
 import Home from "../src/sections/Home";
 import ClientShell from "./ClientShell";
+import { preload } from "react-dom";
 import projects from "../src/lib/projects-data";
 import {
   SITE_URL,
@@ -9,7 +10,6 @@ import {
   CONTACT_EMAIL,
   LOCATION,
   SERVICES,
-  faqs,
   ORG_ID,
   WEBSITE_ID,
   LOGO_URL,
@@ -91,19 +91,16 @@ const homeJsonLd = {
         name: cleanTitle(p.title),
       })),
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/#faq`,
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
-    },
+    // FAQPage schema is intentionally omitted: the FAQ section is currently hidden in
+    // src/sections/Home.jsx, and Google requires FAQ markup to match visible content.
+    // Re-enable <FAQ /> there, then add the FAQPage node back here.
   ],
 };
 
 export default function HomePage() {
+  // Hero video poster paints immediately while the video streams in.
+  preload("/heroBG-poster.webp", { as: "image", fetchPriority: "high" });
+
   return (
     <ClientShell>
       <script
