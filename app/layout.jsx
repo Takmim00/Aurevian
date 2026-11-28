@@ -55,6 +55,14 @@ export const metadata = {
     canonical: SITE_URL,
     types: { "text/plain": `${SITE_URL}/llms.txt` },
   },
+  // Browser tabs pick the 32x32 transparent icon; Google Search requires >=48px
+  // (multiple of 48px) so it picks the 480x480 dark-background icon instead.
+  icons: {
+    icon: [
+      { url: "/favicon-tab.png", sizes: "64x64", type: "image/png" },
+      { url: "/favicon-google.png", sizes: "480x480", type: "image/png" },
+    ],
+  },
 };
 
 const organizationJsonLd = {
