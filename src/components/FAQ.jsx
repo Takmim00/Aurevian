@@ -2,34 +2,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { useState } from "react";
-
-const faqs = [
-  {
-    question: "What kind of projects does Aurevian work on?",
-    answer:
-      "We design and build modern websites, SaaS platforms, AI-powered products, mobile experiences, and high-converting digital interfaces for startups and growing brands.",
-  },
-  {
-    question: "Do you handle both design and development?",
-    answer:
-      "Yes. We can take care of strategy, UI/UX design, frontend development, backend integration, and launch support so the whole experience feels consistent from idea to delivery.",
-  },
-  {
-    question: "Can you redesign an existing product or website?",
-    answer:
-      "Absolutely. We regularly improve outdated interfaces, clarify product structure, modernize visuals, and rebuild experiences for better performance, trust, and conversions.",
-  },
-  {
-    question: "How long does a typical project take?",
-    answer:
-      "That depends on scope, but smaller websites can move fast while larger product engagements usually run in phases. Once the scope is clear, we define a practical timeline and milestones.",
-  },
-  {
-    question: "Do you offer support after launch?",
-    answer:
-      "Yes. We can continue with optimization, fixes, feature enhancements, performance improvements, and ongoing technical support after the initial launches.",
-  },
-];
+// FAQ content lives in site-data so the FAQPage JSON-LD and llms.txt stay in sync with the UI.
+import { faqs } from "../lib/site-data";
 
 function FaqItem({ item, index, activeIndex, setActiveIndex }) {
   const isOpen = activeIndex === index;

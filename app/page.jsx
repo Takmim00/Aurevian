@@ -1,19 +1,106 @@
 import Home from "../src/sections/Home";
 import ClientShell from "./ClientShell";
+import projects from "../src/lib/projects-data";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+  CONTACT_EMAIL,
+  LOCATION,
+  SERVICES,
+  faqs,
+  ORG_ID,
+  WEBSITE_ID,
+  LOGO_URL,
+  cleanTitle,
+  projectUrl,
+} from "../src/lib/site-data";
 
 export const metadata = {
-  title: "Aurevian",
-  description:
-    "Aurevian builds software and AI solutions that solve real business problems, turning ideas into practical, scalable digital products.",
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Aurevian",
-    description:
-      "Aurevian builds software and AI solutions that solve real business problems, turning ideas into practical, scalable digital products.",
-    url: "https://aurevian.agency",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
   },
   alternates: {
-    canonical: "https://aurevian.agency",
+    canonical: SITE_URL,
   },
+};
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": ORG_ID },
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#service`,
+      name: `${SITE_NAME} — AI & Software Development Agency`,
+      url: SITE_URL,
+      image: LOGO_URL,
+      logo: LOGO_URL,
+      description: SITE_DESCRIPTION,
+      email: CONTACT_EMAIL,
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: LOCATION.countryCode,
+      },
+      areaServed: "Worldwide",
+      parentOrganization: { "@id": ORG_ID },
+      knowsAbout: [
+        "Artificial Intelligence",
+        "SaaS Development",
+        "Web Development",
+        "UI/UX Design",
+        "Brand Identity",
+        "AI Automation",
+        "Digital Marketing",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Aurevian Services",
+        itemListElement: SERVICES.map((s) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: s.title,
+            description: s.description,
+            provider: { "@id": ORG_ID },
+          },
+        })),
+      },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${SITE_URL}/#portfolio`,
+      name: "Aurevian Portfolio",
+      itemListElement: projects.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: projectUrl(p),
+        name: cleanTitle(p.title),
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
+  ],
 };
 
 export default function HomePage() {
@@ -21,24 +108,7 @@ export default function HomePage() {
     <ClientShell>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "Aurevian",
-            url: "https://aurevian.agency",
-            description:
-              "Aurevian builds software and AI solutions that solve real business problems, turning ideas into practical, scalable digital products.",
-            potentialAction: {
-              "@type": "SearchAction",
-              target: {
-                "@type": "EntryPoint",
-                urlTemplate: "https://aurevian.agency/search?q={search_term_string}",
-              },
-              "query-input": "required name=search_term_string",
-            },
-          }),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
       <Home />
     </ClientShell>

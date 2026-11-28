@@ -1,51 +1,90 @@
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-
-const SITE_URL = "https://aurevian.agency";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+  CONTACT_EMAIL,
+  LOCATION,
+  SOCIAL_LINKS,
+  KEYWORDS,
+  ORG_ID,
+  LOGO_URL,
+} from "../src/lib/site-data";
 
 export const metadata = {
   title: {
-    default: "Aurevian",
-    template: "%s — Aurevian",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Aurevian builds software and AI solutions that solve real business problems, turning ideas into practical, scalable digital products.",
-  keywords: [
-    "Aurevian",
-    "product engineering",
-    "web development",
-    "UI/UX design",
-    "intelligent products",
-    "software development",
-    "modern design",
-  ],
-  authors: [{ name: "Aurevian" }],
-  creator: "Aurevian",
-  publisher: "Aurevian",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: KEYWORDS,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
   metadataBase: new URL(SITE_URL),
+  // og:image / twitter:image come from app/opengraph-image.jsx automatically.
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Aurevian",
-    title: "Aurevian",
-    description:
-      "Aurevian builds software and AI solutions that solve real business problems, turning ideas into practical, scalable digital products.",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: SITE_URL,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aurevian",
-    description:
-      "Aurevian builds software and AI solutions that solve real business problems, turning ideas into practical, scalable digital products.",
-    images: ["/og-image.jpg"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
-  alternates: { canonical: SITE_URL },
+  alternates: {
+    canonical: SITE_URL,
+    types: { "text/plain": `${SITE_URL}/llms.txt` },
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": ORG_ID,
+  name: SITE_NAME,
+  alternateName: ["Aurevian Agency", "aurevian.agency"],
+  url: SITE_URL,
+  logo: {
+    "@type": "ImageObject",
+    url: LOGO_URL,
+    width: 512,
+    height: 512,
+  },
+  image: LOGO_URL,
+  description: SITE_DESCRIPTION,
+  email: CONTACT_EMAIL,
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: LOCATION.countryCode,
+  },
+  areaServed: "Worldwide",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: CONTACT_EMAIL,
+    availableLanguage: ["English", "Bengali"],
+  },
+  sameAs: SOCIAL_LINKS,
 };
 
 export default function RootLayout({ children }) {
@@ -64,20 +103,7 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Aurevian",
-              url: SITE_URL,
-              logo: `${SITE_URL}/favicon.svg`,
-              description:
-                "Aurevian builds software and AI solutions that solve real business problems, turning ideas into practical, scalable digital products.",
-              sameAs: [
-                "https://www.facebook.com/aurevian.agency",
-                "https://www.instagram.com/aurevian_00/",
-                "https://www.linkedin.com/company/aurevian-agency",
-              ],
-            }),
+            __html: JSON.stringify(organizationJsonLd),
           }}
         />
       </head>
