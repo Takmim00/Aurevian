@@ -20,7 +20,7 @@ export default function Details({ project }) {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-[#050816] px-4 pb-20 pt-28 text-white md:px-8 lg:px-10 xl:px-12 2xl:px-14">
+    <article className="relative overflow-hidden bg-[#050816] px-4 pb-20 pt-28 text-white md:px-8 lg:px-10 xl:px-12 2xl:px-14">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(143,180,255,0.12),transparent_38%)]" />
         <div className="absolute left-[8%] top-24 h-80 w-80 rounded-full bg-[#8fb4ff]/10 blur-[140px]" />
@@ -29,7 +29,7 @@ export default function Details({ project }) {
       </div>
 
       <div className="relative z-10 mx-auto max-w-400">
-        <motion.div
+        <motion.header
           variants={fadeUp}
           initial="hidden"
           animate="show"
@@ -70,7 +70,7 @@ export default function Details({ project }) {
               </a>
             )}
 
-            <div className="mt-7 grid grid-cols-3 overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.035] backdrop-blur-md">
+            <dl className="mt-7 grid grid-cols-3 overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.035] backdrop-blur-md">
               {[
                 { label: "Year", value: project.typeYear },
                 { label: "Project", value: project.typeProject },
@@ -80,15 +80,15 @@ export default function Details({ project }) {
                   key={item.label}
                   className="border-r border-white/10 px-4 py-4 text-center last:border-r-0"
                 >
-                  <p className="text-sm text-[#8394b6]">{item.label}</p>
-                  <h4 className="mt-1 text-sm font-medium text-white md:text-base">
+                  <dt className="text-sm text-[#8394b6]">{item.label}</dt>
+                  <dd className="mt-1 text-sm font-medium text-white md:text-base">
                     {item.value}
-                  </h4>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
-        </motion.div>
+        </motion.header>
 
         <ShowcaseCard
           image={project.image1}
@@ -119,9 +119,9 @@ export default function Details({ project }) {
               {project.identityParagraphs}
             </p>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+            <ul className="mt-8 grid gap-3 sm:grid-cols-3">
               {project.identityFeatures.map((item) => (
-                <div
+                <li
                   key={item}
                   className="group rounded-[22px] border border-[#1b2848] bg-[#071021] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#8fb4ff]/40 hover:bg-[#0b1428]"
                 >
@@ -129,9 +129,9 @@ export default function Details({ project }) {
                     <Check size={15} />
                   </span>
                   <p className="text-[15px] text-[#dbe7ff]">{item}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
@@ -149,13 +149,13 @@ export default function Details({ project }) {
           paragraphs={project.contentBlock3Paragraphs}
         />
       </div>
-    </section>
+    </article>
   );
 }
 
 function ShowcaseCard({ image, withButton = false, label, liveLink, alt }) {
   return (
-    <motion.div
+    <motion.figure
       variants={fadeUp}
       initial="hidden"
       whileInView="show"
@@ -167,9 +167,9 @@ function ShowcaseCard({ image, withButton = false, label, liveLink, alt }) {
         <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,#03060d_0px,#03060d_20px,#131c2d_24px,#d8e6ff_28px,#131c2d_32px,#03060d_42px)] opacity-[0.26]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_26%,rgba(5,8,22,0.45)_75%,rgba(5,8,22,0.75)_100%)]" />
 
-        <div className="absolute left-5 top-5 z-20 rounded-full border border-white/10 bg-white/6 px-4 py-2 text-sm text-[#dbe7ff] backdrop-blur-md">
+        <figcaption className="absolute left-5 top-5 z-20 rounded-full border border-white/10 bg-white/6 px-4 py-2 text-sm text-[#dbe7ff] backdrop-blur-md">
           {label}
-        </div>
+        </figcaption>
 
         <div className="relative flex min-h-95 items-center justify-center py-14 sm:min-h-115 md:min-h-160">
           <motion.div
@@ -208,7 +208,7 @@ function ShowcaseCard({ image, withButton = false, label, liveLink, alt }) {
           </motion.div>
         </div>
       </div>
-    </motion.div>
+    </motion.figure>
   );
 }
 
@@ -246,20 +246,23 @@ function ContentBlock({ title, paragraphs, eyebrow }) {
 
 function ProjectDNA({ items }) {
   return (
-    <div className="overflow-hidden rounded-[30px] border border-[#1b2848] bg-[#071021] p-2">
-      <div className="grid gap-2 md:grid-cols-4">
+    <section
+      aria-label="Project specifications"
+      className="overflow-hidden rounded-[30px] border border-[#1b2848] bg-[#071021] p-2"
+    >
+      <dl className="grid gap-2 md:grid-cols-4">
         {items.map(([label, value]) => (
           <div
             key={label}
             className="rounded-[24px] border border-white/6 bg-white/[0.035] p-5"
           >
-            <p className="text-sm text-[#7f90b1]">{label}</p>
-            <h4 className="mt-2 text-xl font-medium text-[#f4f8ff]">
+            <dt className="text-sm text-[#7f90b1]">{label}</dt>
+            <dd className="mt-2 text-xl font-medium text-[#f4f8ff]">
               {value}
-            </h4>
+            </dd>
           </div>
         ))}
-      </div>
-    </div>
+      </dl>
+    </section>
   );
 }
